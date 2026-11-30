@@ -1,0 +1,21 @@
+Options -Indexes
+DirectoryIndex index.php
+AddDefaultCharset UTF-8
+
+# Block direct access to private folders and files
+RedirectMatch 403 ^/(includes|data|database|uploads)(/|$)
+<FilesMatch "^(config\.php|config\.sample\.php|README\.md|.*\.sql|.*\.csv|.*\.lock)$">
+  Require all denied
+</FilesMatch>
+
+# Larger uploads for song recordings (works on most cPanel hosts; otherwise use "MultiPHP INI Editor")
+<IfModule mod_php.c>
+  php_value upload_max_filesize 40M
+  php_value post_max_size 45M
+  php_value max_execution_time 120
+</IfModule>
+
+# Force HTTPS once your SSL certificate is active (remove the # on the 3 lines below)
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

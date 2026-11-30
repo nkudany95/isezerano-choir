@@ -1,0 +1,6 @@
+config.php
+data/install.lock
+data/members_seed.csv
+uploads/*
+!uploads/index.php
+!uploads/.htaccess
